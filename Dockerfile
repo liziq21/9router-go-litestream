@@ -1,27 +1,27 @@
 # ==========================================
 # 阶段 1: 构建固定源码版本的轻量 Litestream 二进制文件 (Multi-stage build)
-# 基于 Litestream v0.5.17，应用本仓库维护的 S3 DeleteObject fallback 和
+# 基于 Litestream v0.5.21，应用本仓库维护的 S3 DeleteObject fallback 和
 # 并行恢复索引扫描补丁。源码 commit 固定，不依赖浮动的 main/latest。
 # ==========================================
-FROM golang:1.27-alpine@sha256:d200d2dd76b03a99b52651fd1325aff7dcd35422c35c01bac56571b0507f3deb AS litestream_bin
+FROM golang:1.27-alpine@sha256:8a75a689dd0c842764e6df05ff6d8a06fd2c2824f3668352f747bef28e6b39fa AS litestream_bin
 
 WORKDIR /src
-ADD https://github.com/benbjohnson/litestream/archive/ccd326c175b583b5e82893a6078f06dcef5fba3f.tar.gz /tmp/litestream.tar.gz
+ADD https://github.com/benbjohnson/litestream/archive/e641bf355a6d0242970f55a5cb60677f890e85a1.tar.gz /tmp/litestream.tar.gz
 COPY patches/litestream-delete-fallback.patch /tmp/litestream-delete-fallback.patch
 COPY patches/litestream-restore-parallel.patch /tmp/litestream-restore-parallel.patch
 RUN apk add --no-cache patch \
     && tar -xzf /tmp/litestream.tar.gz --strip-components=1 -C /src \
     && patch -d /src -p1 < /tmp/litestream-delete-fallback.patch \
     && patch -d /src -p1 < /tmp/litestream-restore-parallel.patch \
-    && CGO_ENABLED=0 go build -trimpath -ldflags "-s -w -X main.Version=v0.5.17-custom" \
+    && CGO_ENABLED=0 go build -trimpath -ldflags "-s -w -X main.Version=v0.5.21-custom" \
         -o /usr/local/bin/litestream ./cmd/litestream
 
 # ==========================================
 # 阶段 2: 目标镜像包装
-# 9router-go 1.9.15，digest 对应当前多架构 manifest。
+# 9router-go 1.9.20，digest 对应当前多架构 manifest。
 # 更新基础镜像时请同步更新 tag 与 digest。
 # ==========================================
-FROM luqmenul/9router-go:1.9.15@sha256:6f3a591c58bab070aa1e4f0d65d856d0b46715c763409d58fe212359d1387973
+FROM luqmenul/9router-go:1.9.20@sha256:990268b016ae3acbb573012c4a9b2053e5d974289e99f84ff082494645aa6be8
 USER root
 
 # Keep 9router-go's database in the exact path monitored by Litestream.

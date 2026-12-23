@@ -2,25 +2,25 @@
 # Stage 1: Build the pinned custom Litestream binary.
 # The source commit and local patches are fixed in this repository.
 # ==========================================
-FROM golang:1.27-alpine@sha256:d200d2dd76b03a99b52651fd1325aff7dcd35422c35c01bac56571b0507f3deb AS litestream_bin
+FROM golang:1.27-alpine@sha256:8a75a689dd0c842764e6df05ff6d8a06fd2c2824f3668352f747bef28e6b39fa AS litestream_bin
 
 WORKDIR /src
-ADD https://github.com/benbjohnson/litestream/archive/ccd326c175b583b5e82893a6078f06dcef5fba3f.tar.gz /tmp/litestream.tar.gz
+ADD https://github.com/benbjohnson/litestream/archive/e641bf355a6d0242970f55a5cb60677f890e85a1.tar.gz /tmp/litestream.tar.gz
 COPY patches/litestream-delete-fallback.patch /tmp/litestream-delete-fallback.patch
 COPY patches/litestream-restore-parallel.patch /tmp/litestream-restore-parallel.patch
 RUN apk add --no-cache patch \
     && tar -xzf /tmp/litestream.tar.gz --strip-components=1 -C /src \
     && patch -d /src -p1 < /tmp/litestream-delete-fallback.patch \
     && patch -d /src -p1 < /tmp/litestream-restore-parallel.patch \
-    && CGO_ENABLED=0 go build -trimpath -ldflags "-s -w -X main.Version=v0.5.17-custom" \
+    && CGO_ENABLED=0 go build -trimpath -ldflags "-s -w -X main.Version=v0.5.21-custom" \
         -o /usr/local/bin/litestream ./cmd/litestream
 
 # ==========================================
 # Stage 2: Wrap the official 9Router image.
-# 9Router v0.5.112, pinned to its multi-architecture manifest.
+# 9Router v0.6.5, pinned to its multi-architecture manifest.
 # Keep the tag and manifest digest in sync when upgrading.
 # ==========================================
-FROM decolua/9router:0.5.112@sha256:fab111d99b23bde6c8944ca22982603ab0b09e917a0b1e4ce42a24b05753bec9
+FROM decolua/9router:0.6.5@sha256:3bca9fc1dfde6986ec6b018b079c66a49848d2b372d68501c6a9793ee3790bb5
 USER root
 
 # Use the same in-container layout as the 9router-go profile. The upstream

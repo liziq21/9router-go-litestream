@@ -61,10 +61,10 @@ assert_contains 'CMD ["9router-go"]' "$GO_DOCKERFILE"
 assert_contains 'CMD ["node", "custom-server.js"]' "$ROUTER_DOCKERFILE"
 assert_contains "    APP_USER=node \\" "$ROUTER_DOCKERFILE"
 assert_contains '    APP_GROUP=node' "$ROUTER_DOCKERFILE"
-assert_contains 'FROM golang:1.27-alpine@sha256:d200d2dd76b03a99b52651fd1325aff7dcd35422c35c01bac56571b0507f3deb AS litestream_bin' "$GO_DOCKERFILE"
-assert_contains 'FROM golang:1.27-alpine@sha256:d200d2dd76b03a99b52651fd1325aff7dcd35422c35c01bac56571b0507f3deb AS litestream_bin' "$ROUTER_DOCKERFILE"
-assert_contains 'FROM golang:1.27-alpine@sha256:d200d2dd76b03a99b52651fd1325aff7dcd35422c35c01bac56571b0507f3deb AS litestream_bin' "$GENERIC_DOCKERFILE"
-assert_includes 'ADD https://github.com/benbjohnson/litestream/archive/ccd326c175b583b5e82893a6078f06dcef5fba3f.tar.gz' "$GO_DOCKERFILE"
+assert_contains 'FROM golang:1.27-alpine@sha256:8a75a689dd0c842764e6df05ff6d8a06fd2c2824f3668352f747bef28e6b39fa AS litestream_bin' "$GO_DOCKERFILE"
+assert_contains 'FROM golang:1.27-alpine@sha256:8a75a689dd0c842764e6df05ff6d8a06fd2c2824f3668352f747bef28e6b39fa AS litestream_bin' "$ROUTER_DOCKERFILE"
+assert_contains 'FROM golang:1.27-alpine@sha256:8a75a689dd0c842764e6df05ff6d8a06fd2c2824f3668352f747bef28e6b39fa AS litestream_bin' "$GENERIC_DOCKERFILE"
+assert_includes 'ADD https://github.com/benbjohnson/litestream/archive/e641bf355a6d0242970f55a5cb60677f890e85a1.tar.gz' "$GO_DOCKERFILE"
 assert_includes 'COPY patches/litestream-delete-fallback.patch' "$GO_DOCKERFILE"
 assert_includes 'COPY patches/litestream-restore-parallel.patch' "$GO_DOCKERFILE"
 assert_includes 'go build -trimpath' "$GO_DOCKERFILE"
@@ -73,8 +73,8 @@ for PROFILE_DOCKERFILE in "$GO_DOCKERFILE" "$ROUTER_DOCKERFILE" "$GENERIC_DOCKER
     assert_includes 'COPY patches/litestream-restore-parallel.patch' "$PROFILE_DOCKERFILE"
     assert_includes 'go build -trimpath' "$PROFILE_DOCKERFILE"
 done
-assert_contains 'FROM luqmenul/9router-go:1.9.15@sha256:6f3a591c58bab070aa1e4f0d65d856d0b46715c763409d58fe212359d1387973' "$GO_DOCKERFILE"
-assert_contains 'FROM decolua/9router:0.5.112@sha256:fab111d99b23bde6c8944ca22982603ab0b09e917a0b1e4ce42a24b05753bec9' "$ROUTER_DOCKERFILE"
+assert_contains 'FROM luqmenul/9router-go:1.9.20@sha256:990268b016ae3acbb573012c4a9b2053e5d974289e99f84ff082494645aa6be8' "$GO_DOCKERFILE"
+assert_contains 'FROM decolua/9router:0.6.5@sha256:3bca9fc1dfde6986ec6b018b079c66a49848d2b372d68501c6a9793ee3790bb5' "$ROUTER_DOCKERFILE"
 if ! grep -Fq 'DeleteObject' "$DELETE_PATCH" || ! grep -Fq 'DeleteObjects' "$DELETE_PATCH"; then
     echo 'Delete fallback patch must cover both S3 delete APIs' >&2
     exit 1
@@ -86,7 +86,7 @@ fi
 
 # The generic example has an explicit app contract but requires the operator to
 # provide LITESTREAM_DB_PATH when replication is enabled.
-assert_contains 'FROM python:3.15-alpine@sha256:2699b90f4d562a22e2dd076c82f964032f64814204bff36d271a54ba4cc2c7e2' "$GENERIC_DOCKERFILE"
+assert_contains 'FROM python:3.15-alpine@sha256:13776e2caf0d34b5e76aedb7cec8682d4912b694e2cfda15ec7391124c1d211b' "$GENERIC_DOCKERFILE"
 assert_contains "    DATA_DIR=/var/lib/generic-sqlite \\" "$GENERIC_DOCKERFILE"
 assert_contains "    APP_USER=sqlite \\" "$GENERIC_DOCKERFILE"
 assert_contains 'EXPOSE 8080' "$GENERIC_DOCKERFILE"

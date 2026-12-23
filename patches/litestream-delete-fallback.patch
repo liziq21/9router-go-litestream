@@ -1,8 +1,7 @@
 diff --git a/s3/replica_client.go b/s3/replica_client.go
-index 8e877b1..custom 100644
 --- a/s3/replica_client.go
 +++ b/s3/replica_client.go
-@@ -1202,6 +1202,29 @@ func encodeObjectIdentifier(v *types.ObjectIdentifier, value smithyxml.Value) error {
+@@ -1432,6 +1432,29 @@ func encodeObjectIdentifier(v *types.ObjectIdentifier, value smithyxml.Value) error {
  	return nil
  }
  
@@ -31,8 +30,8 @@ index 8e877b1..custom 100644
 +}
  // DeleteLTXFiles deletes one or more LTX files.
  func (c *ReplicaClient) DeleteLTXFiles(ctx context.Context, a []*ltx.FileInfo) error {
- 	if err := c.Init(ctx); err != nil {
-@@ -1237,7 +1260,12 @@ func (c *ReplicaClient) DeleteLTXFiles(ctx context.Context, a []*ltx.FileInfo) error {
+ 	if len(a) == 0 {
+@@ -1468,7 +1491,12 @@ func (c *ReplicaClient) DeleteLTXFiles(ctx context.Context, a []*ltx.FileInfo) error {
  		internal.OperationDurationHistogramVec.WithLabelValues(ReplicaClientType, "DELETE").Observe(duration.Seconds())
  
  		if err != nil {
@@ -46,7 +45,7 @@ index 8e877b1..custom 100644
  		}
  
  		deleted := 0
-@@ -1269,7 +1297,10 @@ func (c *ReplicaClient) DeleteLTXFiles(ctx context.Context, a []*ltx.FileInfo) error {
+@@ -1500,7 +1528,10 @@ func (c *ReplicaClient) DeleteLTXFiles(ctx context.Context, a []*ltx.FileInfo) error {
  		}
  
  		if err := deleteOutputError(out); err != nil {

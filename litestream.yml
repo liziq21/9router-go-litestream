@@ -37,6 +37,8 @@ dbs:
     replica:
       # S3 兼容协议，支持 Cloudflare R2
       # 可直接通过环境变量 LITESTREAM_REPLICA_URL 传入完整的 s3:// 链接。
+      # Litestream v0.5.21+: AWS S3 部署若环境中存在不同区域的 AWS_REGION/profile，
+      # 请在 URL 中显式指定 ?region=<REGION>（或在此处配置 region:）；自定义 endpoint= 不受影响。
       url: ${LITESTREAM_REPLICA_URL}
       # v0.5.7+: 自动恢复异常
       auto-recover: true

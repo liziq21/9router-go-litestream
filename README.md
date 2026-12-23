@@ -62,8 +62,8 @@ Go builder 编译同一个 Litestream 二进制。由于 builder 需要下载固
 | 变量 | 默认值 | 说明 |
 | --- | --- | --- |
 | `LITESTREAM_MODE` | 9Router profile 为 `required`；generic 为 `auto` | `auto`、`required` 或 `disabled`。 |
-| `LITESTREAM_REPLICA_URL` | 未设置 | 副本地址，优先于旧变量 `REPLICA_URL`。 |
-| `REPLICA_URL` | 未设置 | 旧版兼容变量，例如 `s3://<BUCKET_NAME>/db?endpoint=https://<ENDPOINT_HOST>`。 |
+| `LITESTREAM_REPLICA_URL` | 未设置 | 副本地址，优先于旧变量 `REPLICA_URL`。使用 AWS S3 时，建议显式附加 `?region=<REGION>`（见下文说明）。 |
+| `REPLICA_URL` | 未设置 | 旧版兼容变量，例如 `s3://<BUCKET_NAME>/db?endpoint=https://<ENDPOINT_HOST>`（AWS S3 可使用 `s3://<BUCKET_NAME>/db?region=<REGION>`）。 |
 | `LITESTREAM_DB_PATH` | 9Router profile 在构建期设置；generic 无默认值 | Litestream 监控的 SQLite 文件。generic profile 启用复制时必须显式提供。 |
 | `LITESTREAM_CONFIG` | `/etc/litestream.yml` | 自定义 Litestream 配置路径。 |
 | `LITESTREAM_ACCESS_KEY_ID` | 未设置 | S3 access key。 |
@@ -86,6 +86,8 @@ Go builder 编译同一个 Litestream 二进制。由于 builder 需要下载固
 两个 9Router profile 在启用复制时会校验 `DATA_DIR`、`DB_PATH` 和 `LITESTREAM_DB_PATH`。不要把它们覆盖到其它路径，否则容器会直接失败，避免产生未备份的数据库。
 
 generic wrapper 不会根据 `DATA_DIR`、文件名或目录扫描猜测 SQLite 文件。启用复制时必须显式设置 `LITESTREAM_DB_PATH`；应用启动命令通过 Dockerfile 的 `CMD` positional arguments 提供，`APP_COMMAND` 未解析字符串不是主要接口。generic wrapper 也不负责应用专属 schema migration。
+
+> **AWS S3 Region 说明（Litestream v0.5.21+）**：Litestream 现在按 AWS SDK v2 标准顺序解析 region：`region:` / URL `?region=` → `AWS_REGION` → `AWS_DEFAULT_REGION` → AWS profile → `GetBucketLocation` fallback。如果部署到 AWS S3 且运行环境中存在与 bucket 所在区域不同的 `AWS_REGION`、`AWS_DEFAULT_REGION` 或 profile，请在副本 URL 中显式指定 `?region=<REGION>`（或在自定义配置中设置 `region:`），避免出现 `IncorrectEndpoint`。自定义 S3 兼容端点（设置了 `endpoint=`，如 R2、MinIO、Tigris）及 `file://` 副本不受影响。
 
 ### 应用
 

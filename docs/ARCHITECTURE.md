@@ -26,7 +26,7 @@ tests/
 
 两个 Dockerfile 都使用多阶段构建：
 
-1. 从固定 commit 的 Litestream v0.5.17 源码构建自定义二进制；
+1. 从固定 commit 的 Litestream v0.5.21 源码构建自定义二进制；
 2. 从固定 digest 的应用镜像开始构建；
 3. 复制共享配置和入口脚本；
 4. 设置 profile 的数据目录、数据库路径、端口和应用用户。
@@ -35,8 +35,8 @@ tests/
 
 | 文件 | 应用镜像 | 默认端口 | 默认命令 | 运行用户 |
 | --- | --- | ---: | --- | --- |
-| `Dockerfile` | `luqmenul/9router-go:1.9.15` | `20130` | `9router-go` | 基础镜像默认用户（当前构建阶段为 root） |
-| `Dockerfile.9router` | `decolua/9router:0.5.112` | `20128` | `node custom-server.js` | `node` |
+| `Dockerfile` | `luqmenul/9router-go:1.9.20` | `20130` | `9router-go` | 基础镜像默认用户（当前构建阶段为 root） |
+| `Dockerfile.9router` | `decolua/9router:0.6.5` | `20128` | `node custom-server.js` | `node` |
 | `Dockerfile.generic` | 固定 digest 的 `python:3.15-alpine` | `8080` | `python /opt/generic-sqlite/app.py` | `sqlite` |
 
 `Dockerfile` 和 `Dockerfile.9router` 都把 `LITESTREAM_MODE` 的镜像默认值设为

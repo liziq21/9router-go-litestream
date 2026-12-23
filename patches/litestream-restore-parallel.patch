@@ -1,7 +1,7 @@
 diff --git a/replica.go b/replica.go
 --- a/replica.go
 +++ b/replica.go
-@@ -16,6 +16,7 @@ import (
+@@ -22,6 +22,7 @@ import (
  	"time"
  
  	"github.com/superfly/ltx"
@@ -9,7 +9,7 @@ diff --git a/replica.go b/replica.go
  	"golang.org/x/sync/semaphore"
  
  	"github.com/benbjohnson/litestream/internal"
-@@ -1574,11 +1575,19 @@ func CalcRestorePlan(ctx context.Context, client ReplicaClient, txID ltx.TXID, timestamp time.Time, logger *slog.Logger) ([]*ltx.FileInfo, error) {
+@@ -2183,11 +2184,19 @@ func CalcRestorePlan(ctx context.Context, client ReplicaClient, txID ltx.TXID, timestamp time.Time, logger *slog.Logger) ([]*ltx.FileInfo, error) {
  	}()
  
  	for {

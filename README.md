@@ -46,7 +46,7 @@ docker build -f Dockerfile.9router -t 9router-litestream:local .
 ```
 
 两个 Dockerfile 都固定了应用基础镜像和自定义 Litestream 构建的源码 commit/digest，不使用
-`latest` 作为构建输入。自定义二进制基于 Litestream v0.5.17，额外包含：
+`latest` 作为构建输入。自定义二进制基于 Litestream v0.5.21，额外包含：
 
 - 当对象存储拒绝批量 `DeleteObjects` 但支持单对象 `DeleteObject` 时自动降级删除；
 - 恢复计划的多个 level 并行执行远端 LIST，减少空卷恢复时的串行等待。

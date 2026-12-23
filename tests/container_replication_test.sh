@@ -70,7 +70,7 @@ run_app() {
     docker run --env-file "$REPLICA_ENV_FILE" "$@"
 }
 
-trap 'docker rm -f "$NAME" >/dev/null 2>&1 || true; docker run --rm -v "$DATA_DIR:/data" alpine:3.20 sh -c "find /data -mindepth 1 -maxdepth 1 -exec rm -rf {} +; chown $HOST_UID:$HOST_GID /data" >/dev/null 2>&1 || true; docker run --rm -v "$REPLICA_DIR:/replica" alpine:3.20 sh -c "find /replica -mindepth 1 -maxdepth 1 -exec rm -rf {} +; chown $HOST_UID:$HOST_GID /replica" >/dev/null 2>&1 || true; rm -rf "$DATA_DIR" "$REPLICA_DIR" "$REPLICA_ENV_FILE"' EXIT HUP INT TERM
+trap 'docker rm -f "$NAME" >/dev/null 2>&1 || true; docker run --rm -v "$DATA_DIR:/data" alpine:3.25 sh -c "find /data -mindepth 1 -maxdepth 1 -exec rm -rf {} +; chown $HOST_UID:$HOST_GID /data" >/dev/null 2>&1 || true; docker run --rm -v "$REPLICA_DIR:/replica" alpine:3.25 sh -c "find /replica -mindepth 1 -maxdepth 1 -exec rm -rf {} +; chown $HOST_UID:$HOST_GID /replica" >/dev/null 2>&1 || true; rm -rf "$DATA_DIR" "$REPLICA_DIR" "$REPLICA_ENV_FILE"' EXIT HUP INT TERM
 
 wait_for_health() {
     ATTEMPTS=0
@@ -91,7 +91,7 @@ sqlite_exec() {
     SQL=$1
     docker run --rm \
         -v "$DATA_DIR:/data" \
-        alpine:3.20 \
+        alpine:3.25 \
         sh -c 'apk add --no-cache sqlite >/dev/null && sqlite3 /data/db/data.sqlite "$1"' \
         sh "$SQL"
 }
@@ -130,7 +130,7 @@ docker rm "$NAME" >/dev/null
 # Remove only the local database. The replica remains available for restore.
 docker run --rm \
     -v "$DATA_DIR:/data" \
-    alpine:3.20 \
+    alpine:3.25 \
     sh -c 'rm -rf /data/db'
 
 run_app -d \

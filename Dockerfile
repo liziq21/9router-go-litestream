@@ -21,7 +21,7 @@ RUN apk add --no-cache patch \
 # 9router-go 1.9.20，digest 对应当前多架构 manifest。
 # 更新基础镜像时请同步更新 tag 与 digest。
 # ==========================================
-FROM luqmenul/9router-go:1.9.20@sha256:990268b016ae3acbb573012c4a9b2053e5d974289e99f84ff082494645aa6be8
+FROM luqmenul/9router-go:1.9.22@sha256:f0b67b11d96139e8e9b61cee90563bc8672fb5ac88aae873c355847b2259fc65
 USER root
 
 # Keep 9router-go's database in the exact path monitored by Litestream.
